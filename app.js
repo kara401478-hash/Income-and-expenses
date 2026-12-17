@@ -312,5 +312,41 @@ function setupResetButton(){
   container.insertAdjacentElement('afterend', btn);
 }
 
+// スマホ幅で項目名の列が潰れるのを防ぐ(金額・日付・状態の列を細くして、項目名に幅を回す)
+function injectMobileStyle(){
+  if (document.getElementById('mobileFixStyle')) return;
+  const style = document.createElement('style');
+  style.id = 'mobileFixStyle';
+  style.textContent = `
+    @media (max-width: 520px){
+      .col-headers, .entry-row{
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 68px 34px 42px 20px !important;
+        column-gap: 4px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+      }
+      .col-headers span{ white-space: nowrap !important; }
+      .entry-row input{
+        min-width: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+        text-overflow: ellipsis;
+      }
+      .entry-row .status{
+        font-size: 11px !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        text-align: center !important;
+      }
+      .entry-row .del-btn{ padding: 0 !important; }
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+injectMobileStyle();
 setupResetButton();
 render();
